@@ -233,7 +233,7 @@ jobs:
       - uses: gap-actions/setup-cygwin@v2
         with:
           # Prefer Cygwin packages wherever they exist. Current Cygwin has
-          # no python312-zmq, so pyzmq is the one native module built below.
+          # no python312-zmq, so build pyzmq against Cygwin's libzmq below.
           extra-pkgs-to-install: 'cmake,gcc-core,gcc-g++,graphviz,libzmq-devel,ninja,pkg-config,python312,python312-cffi,python312-cryptography,python312-devel,python312-fastjsonschema,python312-jinja2,python312-jupyter_core,python312-markupsafe,python312-nbformat,python312-packaging,python312-pip,python312-pygments,python312-pytest,python312-rpds-py,python312-traitlets'
       - uses: gap-actions/setup-gap@v3
         with:
@@ -255,6 +255,12 @@ jobs:
           name: gap-jupyter-wheel
           path: ${{ github.workspace }}/dist
       - name: 'Install the wheel and Jupyter test stack into Cygwin Python'
+        env:
+          # Meson otherwise discovers Windows ccache/Ninja on the runner's
+          # PATH, which cannot invoke Cygwin compiler paths.
+          CC: /usr/bin/gcc
+          CXX: /usr/bin/g++
+          NINJA: /usr/bin/ninja
         run: |
           set -euxo pipefail
           workspace=$(cygpath -u "$GITHUB_WORKSPACE")

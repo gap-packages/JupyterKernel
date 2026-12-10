@@ -62,6 +62,19 @@ No Node.js or npm is needed.
 If GAP is not on your `PATH`, set `JUPYTER_GAP_EXECUTABLE` to the absolute
 path of the `gap` binary; the launcher reads it on every start.
 
+#### Upgrading an existing installation
+
+An old user-installed `gap-4` kernelspec can shadow the new one installed
+by pip. From this package directory, replace it using the same Python
+environment as Jupyter:
+
+    python -m pip install .
+    python -m jupyter_client.kernelspecapp install --user --replace etc/jupyter --name gap-4
+
+The current kernelspec runs `python -m gap_jupyter_kernel` and uses signal
+interrupts. The old `jupyter-kernel-gap` launcher bypasses the heartbeat
+helper, and its message-based interrupts leave running computations stuck.
+
 ### Running
 
     jupyter notebook

@@ -1,10 +1,9 @@
 """Pytest setup for the GAP Jupyter kernel test suite.
 
-Verifies the gap-4 kernelspec is installed before tests run; if not, prints
-a clear hint instead of failing inscrutably inside jupyter_kernel_test.
+Verify that tests use the current launcher and signal interrupts.
 """
 
-import sys
+from pathlib import Path
 
 import pytest
 from jupyter_client.kernelspec import KernelSpecManager, NoSuchKernel
@@ -14,13 +13,26 @@ KERNEL_NAME = "gap-4"
 
 
 def pytest_configure(config):
+    repair = (
+        "From the package directory, using the same Python as pytest, run:\n"
+        "    python -m pip install '.[test]'\n"
+        "    python -m jupyter_client.kernelspecapp install --user --replace "
+        "etc/jupyter --name gap-4\n"
+    )
     try:
-        KernelSpecManager().get_kernel_spec(KERNEL_NAME)
+        spec = KernelSpecManager().get_kernel_spec(KERNEL_NAME)
     except NoSuchKernel:
         pytest.exit(
             f"kernel {KERNEL_NAME!r} is not registered with Jupyter.\n"
-            f"From the package directory, run:\n"
-            f"    pip install -e .\n"
-            f"    jupyter kernelspec install --user etc/jupyter --name gap-4\n",
+            + repair,
+            returncode=2,
+        )
+    if (spec.interrupt_mode != "signal"
+            or (spec.argv and Path(spec.argv[0]).name == "jupyter-kernel-gap")):
+        pytest.exit(
+            f"kernel {KERNEL_NAME!r} uses an outdated kernelspec at {spec.resource_dir}.\n"
+            f"argv: {spec.argv!r}; interrupt_mode: {spec.interrupt_mode!r}.\n"
+            "An older user kernelspec can shadow the one installed by pip.\n"
+            + repair,
             returncode=2,
         )

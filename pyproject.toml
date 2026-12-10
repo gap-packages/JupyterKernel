@@ -34,7 +34,9 @@ test = [
     "pytest>=7",
     # Used by the CI step that runs every demo notebook against the
     # freshly-installed kernel; also handy for local sanity-checks.
-    "nbconvert>=7",
+    "nbconvert>=7; sys_platform != 'cygwin'",
+    # nbconvert 7.18's turbohtml dependency fails against Cygwin Python headers.
+    "nbconvert>=7,<7.18; sys_platform == 'cygwin'",
 ]
 # Pulls in JupyterLab and Notebook 7 alongside the kernel, so a user
 # can `pip install gap-jupyter[server]` and get a working notebook

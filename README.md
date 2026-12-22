@@ -70,7 +70,7 @@ With all of the setup complete, you should be able to start Jupyter notebook wit
   
     jupyter notebook
   
-and chose GAP as a kernel option.
+and choose GAP as a kernel option.
 
 ### Troubleshooting
 
@@ -78,7 +78,7 @@ If you have registered the GAP Jupyter kernel, but it does not start, open GAP a
 
     LoadPackage("JupyterKernel");
 
-If this returns `fail`, follow the displayed instructions to attempt loading it second
+If this returns `fail`, follow the displayed instructions to attempt loading it a second
 time with a more verbose output in order to find out which of the dependencies fail to
 load, and check their installation. If this returns `true` but it still does not work
 in Jupyter, check that you have set the environment variable `JUPYTER_GAP_EXECUTABLE`

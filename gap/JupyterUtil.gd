@@ -7,7 +7,7 @@ DeclareGlobalFunction("JUPYTER_print");
 #! @Description
 #!   This function is called when the user presses Tab in a code
 #!   cell and produces a list of possible completions. It is passed the
-#!   current code in the cell, and the curser position inside the code.
+#!   current code in the cell, and the cursor position inside the code.
 #!
 DeclareGlobalFunction("JUPYTER_Complete");
 

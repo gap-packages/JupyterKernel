@@ -65,7 +65,7 @@ Then &JupyterKernel; should show up in your &Jupyter; installation as "GAP 4".
 <Subsection>
   <Heading>Kernel Startup</Heading>
 
-  This section gives a short explanation how the process of executing &GAP; as a
+  This section gives a short explanation of how the process of executing &GAP; as a
   kernel by &Jupyter; works to help with debugging issues.
   
   &Jupyter; registers kernels using json files in various directories. You can
@@ -83,7 +83,7 @@ Then &JupyterKernel; should show up in your &Jupyter; installation as "GAP 4".
   wrong with <C>setup.py</C>. You can try to manually install the file
   <C>kernel.json</C> which is in the <C>etc</C> directory of the &JupyterKernel;
   package by copying it. Better yet, you should report this issue on the issue
-  tracker giving wich operating system you are using, your version of &Jupyter;
+  tracker giving which operating system you are using, your version of &Jupyter;
   and &GAP;, and which commands you tried to execute.
   
   What happens when &Jupyter; wants to start a &GAP; kernel is that it tries
@@ -139,12 +139,12 @@ Then &JupyterKernel; should show up in your &Jupyter; installation as "GAP 4".
   rather than the &Jupyter; notebook it is currently executing in. Some objects are also not 
   <Ref Oper="JupyterRenderable" Label="for IsObject, IsObject"/>, and as such are not working in the current version of &JupyterKernel;.
 
-  The function <Ref BookName="ref" Func="LogTo"/> does also currently not work in the current version of &JupyterKernel;.
+  The function <Ref BookName="ref" Func="LogTo"/> also does not work in the current version of &JupyterKernel;.
 
   The variables <C>last</C>, <C>last2</C> and <C>last3</C> (see <Ref BookName="ref" Label="Main Loop"/>) are also unsupported in the current version.
 
   If you happen to notice problems of this kind, feel free to report them
-  on the <URL Text="issue tracker">https://github.com/gap-packages/JupyterKernel/issues</URL>.
+  on the <URL Text="issue tracker">https://github.com/gap-packages/JupyterKernel/issues</URL>
   or suggest a solution via a pull-request.
 </Section>
 

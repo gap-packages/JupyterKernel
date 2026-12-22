@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-# Based on https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Distributing%20Jupyter%20Extensions%20as%20Python%20Packages.html#Automatically-enabling-a-server-extension-and-nbextension
+# Based on https://jupyter-notebook.readthedocs.io/en/v6.5.2/examples/Notebook/Distributing%20Jupyter%20Extensions%20as%20Python%20Packages.html#Automatically-enabling-a-server-extension-and-nbextension
 
 import setuptools, sys
 from setuptools.command.bdist_egg import bdist_egg

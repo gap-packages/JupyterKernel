@@ -1,6 +1,6 @@
 #! @Chapter Jupyter Kernel
 #!
-#! A <C>Jupyter Kernel</C> is an object that can handles the Jupyter Protocol.
+#! A <C>Jupyter Kernel</C> is an object that can handle the Jupyter Protocol.
 #!
 #! @Section Functions
 #!

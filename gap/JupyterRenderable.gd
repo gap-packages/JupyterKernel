@@ -2,7 +2,7 @@
 #!
 #! A <C>JupyterRenderable</C> is an object that can be rendered
 #! by Jupyter.
-#! JupyterRenderables are component object that have to contain
+#! JupyterRenderables are component objects that have to contain
 #! at least the components <C>data</C> and <C>metadata</C>.
 #!
 #! These components are themselves GAP records which can contain
@@ -40,7 +40,7 @@ DeclareOperation("JupyterRenderable", [IsObject, IsObject] );
 
 #! @Description
 #!   Method that provides rich viewing experience if
-#!   code used inside Jupyter
+#!   code is used inside Jupyter
 DeclareOperation("JupyterRender", [IsObject]);
 
 #! @Description
